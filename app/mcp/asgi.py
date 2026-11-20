@@ -23,7 +23,7 @@ class ApiKeyMiddleware:
 
         request = Request(scope)
         settings = get_settings()
-        print(request.headers)
+        # print(request.headers)
         expected_key = settings.mcp_api_key
         authorization = request.headers.get("authorization", "")
         scheme, _, supplied_key = authorization.partition(" ")

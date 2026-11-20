@@ -20,6 +20,10 @@ dev = [
     "pytest>=8.3.0",
     "pytest-cov>=6.0.0",
     "ruff>=0.8.0",
+    "langgraph>=1.2.24",
+    "langchain-mcp-adapters>=0.3.2",
+    "langchain-openai>=1.8.5",
+    "python-dotenv>=1.2.4",
 ]
 
 [tool.pytest.ini_options]
