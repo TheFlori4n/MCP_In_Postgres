@@ -1,0 +1,30 @@
+services:
+  # api:
+  #   build: .
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "8000:8000"
+
+  db:
+    image: postgres:15
+    container_name: mcp_db_test
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Required}
+      POSTGRES_PORT: ${POSTGRES_PORT}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT}:5432"
+    volumes:
+      - mcp_db_test_data:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mcp_db_test_data:
